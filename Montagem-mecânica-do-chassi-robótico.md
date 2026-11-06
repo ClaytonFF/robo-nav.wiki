@@ -1,4 +1,5 @@
 # Chassi robótico 2WD
 Iniciar montando na base do chassi as caixas de redução as rodas castor.
 
-<img width="2448" height="2007" alt="robo_nav_top" src="https://github.com/user-attachments/assets/c1b371ad-4ee3-4a04-a8f6-8749b7068bd4" />
+![alt](url)
+<img width="1200" height="984" alt="robo_nav_top (1)" src="https://github.com/user-attachments/assets/689c4107-77ef-4dc2-a9c6-d20838a38e92" />
