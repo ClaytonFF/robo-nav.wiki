@@ -2,4 +2,4 @@
 Iniciar montando na base do chassi as caixas de redução as rodas castor.
 
 
-<img width="1200" height="984" alt="robo_nav_top (1)" src="https://github.com/user-attachments/assets/86f5a5f8-1f6c-46e0-9c0d-afc48e8c4e83" />
+<img width="500" height="422" alt="chassi_vista_superior" src="https://github.com/user-attachments/assets/76927afa-9d99-4219-b440-a0bb40447d41" />
