@@ -1,5 +1,6 @@
 #  Montagem do sensor ultrassônico HC-SR04
-##o que é sensor ultrassônico?
+## o que é sensor ultrassônico?
+
 O sensor ultrassônico HC-SR04 é um componente eletrônico barato e muito usado para medir distâncias sem encostar nos objetos. Ele funciona de forma parecida com o sonar de um morcego ou de um submarino, sendo uma das peças mais populares em projetos com Arduino e robótica.
 
 
