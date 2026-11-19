@@ -2,8 +2,7 @@
 
 ### Vista superior do chassi 2WD
 
-<img width="375" height="500" alt="robo_nav_viataSuperior" src="https://github.com/user-attachments/assets/507ff26b-93c1-4098-9316-18c138436735" />
 
-## Vista em perspectiva do projeto.
 
 <img width="500" height="375" alt="robo_nav_vista_Isometrica" src="https://github.com/user-attachments/assets/949145b3-ea0b-4d16-9d32-4684890ca5a9" />
+<img width="375" height="500" alt="robo_nav_top (2)" src="https://github.com/user-attachments/assets/82cbf528-a0d6-4ab2-b2f4-4d3e738fd1ec" />
