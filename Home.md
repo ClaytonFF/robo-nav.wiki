@@ -1,4 +1,5 @@
 # Robô NAV
 
 
-<img width="500" height="375" alt="robo_nav_vista_Isometrica" src="https://github.com/user-attachments/assets/99732f49-9207-411f-ada4-114824c9b844" />
+
+<img width="332" height="429" alt="robo_perspectiva_2" src="https://github.com/user-attachments/assets/22120c34-2b4d-4539-961e-8c07106071ae" />
