@@ -91,7 +91,7 @@ void re(){
   analogWrite(M2A, 0);
 }
 
-// função para girar o robô no sentito horário(direita)
+// função para girar o robô no sentido horário(direita)
 void direita(){
 
   analogWrite(M1B, velM1);
@@ -100,7 +100,7 @@ void direita(){
   analogWrite(M2B, 0);
 }
 
-// função para girar o robô no sentito anti-horário(esquerda)
+// função para girar o robô no sentido anti-horário(esquerda)
 void esquerda(){
 
   analogWrite(M1A, velM1);
