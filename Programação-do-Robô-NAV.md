@@ -1,119 +1,142 @@
 # Este é o código com funções básicas do robô NAV:
 
-/**
-  Robô NAV (desvia obstáculos)
-  @authors Clayton, Tainara e João
-  @version 1.0
-  @link https://github.com/ClaytonFF/robo-nav/tree/main
-*/
-// Sensor utralssônico
-#define echo 11  //recebe o pulso
-#define trig 12  //envia o pulso
-// Led indicador
-#define led 13  //led indicador
-// Motores
-#define M1A 5   //motor da esquerda
-#define M1B 6   //motor da esquerda
-#define M2A 9   //motor da direita
-#define M2B 10  //motor da direita
-// Variáveis para ajuste de velocidade
-int velM1 = 135;  //velocidada do motor M1 (0 a 255)Direita
-int velM2 = 120;  //velocidada do motor M2 (0 a 255)
 
-void setup() {
-  pinMode(led, OUTPUT);   //Led provisório
-  pinMode(trig, OUTPUT);  //Sensor
-  pinMode(echo, INPUT);   //Sensor
-  pinMode(M1A, OUTPUT);   //Motor esquerda
-  pinMode(M1B, OUTPUT);   //Motor esquerda
-  pinMode(M1B, OUTPUT);   //Motor direita
-  pinMode(M1B, OUTPUT);   //Motor direita
-  Serial.begin(9600);     //Teste do sonar (provisório)
-}
+# 🤖 Robô NAV – Desviador de Obstáculos
 
+**Autores:** Clayton, Tainara e João  
+**Versão:** 1.0  
+**Repositório:** [GitHub – Robo NAV](https://github.com/ClaytonFF/robo-nav/tree/main)
 
-void loop() {
-  //executa a função ping (dispara o pulso) e guarda na variáivel distancia
-  int distancia = ping();
-  Serial.print(distancia);
-  Serial.println("cm");
+## 1. Descrição do Projeto
 
-  //lógica principal
-  if (distancia < 30) {
-    digitalWrite(led, HIGH);
-    parar();
-    delay(1000); //ficar parado por 1 segundo
-    direita();   //girar sentido horário
-    delay(300);  //por 300ms
-  } else {
-    digitalWrite(led, LOW);
-    frente();
-  }
+O Robô NAV é um projeto de robótica desenvolvido com Arduino, cujo objetivo é realizar a navegação autônoma, identificando e desviando de obstáculos por meio de um sensor ultrassônico.
 
+O sistema utiliza motores DC para realizar os movimentos e um sensor HC-SR04 para medir a distância dos objetos à sua frente.
 
-  delay(60);  //60ms entre leituras para evitar eco residual
-}
+## 2. Componentes Utilizados
 
-//Fução para ler o sensor e retornar o valor em cm.
-int ping() {
-  // iniciar trig desligado
-  digitalWrite(trig, LOW);
-  delayMicroseconds(2);
-  //enviar pulso de 10 mirosegundos
-  digitalWrite(trig, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trig, LOW);
-  // ler o tempo de duração (retorno) no echo
+- Arduino Uno;
+- Sensor ultrassônico HC-SR04;
+- Ponte H para controle dos motores;
+- Dois motores DC;
+- LED indicador;
+- Chassi para robô;
+- Bateria para alimentação;
+- Fios e conexões.
 
-  long duracao = pulseIn(echo, HIGH);
-  //converter para centímetros
-  int distancia = duracao / 58.0;
-  //retorna o valor da distância em cm
+## 3. Configuração dos Pinos
 
-  return distancia;
-}
+### 3.1. Sensor Ultrassônico
 
-// função para mover o robô para frente
-void frente() {
+| Pino | Arduino | Função |
+|---|---|---|
+| ECHO | 11 | Recebe o pulso ultrassônico |
+| TRIG | 12 | Envia o pulso ultrassônico |
 
-  analogWrite(M1A, velM1);
-  analogWrite(M1B, 0);
-  analogWrite(M2A, velM2);
-  analogWrite(M2B, 0);
-}
+### 3.2. LED Indicador
 
-// função para mover o robô de ré
-void re(){
+| Pino | Arduino | Função |
+|---|---|---|
+| LED | 13 | Indica a detecção de obstáculos |
 
-  analogWrite(M1B, velM1);
-  analogWrite(M1A, 0);
-  analogWrite(M2B, velM2);
-  analogWrite(M2A, 0);
-}
+### 3.3. Motores
 
-// função para girar o robô no sentido horário(direita)
-void direita(){
+| Pino | Arduino | Motor |
+|---|---|---|
+| M1A | 5 | Motor esquerdo |
+| M1B | 6 | Motor esquerdo |
+| M2A | 9 | Motor direito |
+| M2B | 10 | Motor direito |
 
-  analogWrite(M1B, velM1);
-  analogWrite(M1A, 0);
-  analogWrite(M2A, velM2);
-  analogWrite(M2B, 0);
-}
+## 4. Configuração de Velocidade
 
-// função para girar o robô no sentido anti-horário(esquerda)
-void esquerda(){
+O projeto utiliza duas variáveis para controlar a velocidade dos motores.
 
-  analogWrite(M1A, velM1);
-  analogWrite(M1B, 0);
-  analogWrite(M2B, velM2);
-  analogWrite(M2A, 0);
-}
+```cpp
+int velM1 = 135;
+int velM2 = 120;
+```
 
-// função parar o robô
-void parar() {
+Os valores variam de 0 a 255, permitindo ajustar a velocidade de cada motor individualmente.
 
-  analogWrite(M1A, 0);
-  analogWrite(M1B, 0);
-  analogWrite(M2A, 0);
-  analogWrite(M2B, 0);
-}
+## 5. Funcionamento do Robô
+
+O funcionamento do Robô NAV é baseado na leitura contínua do sensor ultrassônico.
+
+### 5.1. Identificação de Obstáculos
+
+O sensor HC-SR04 realiza medições de distância utilizando ondas ultrassônicas.
+
+A função `ping()` envia um pulso pelo pino TRIG e recebe o retorno pelo pino ECHO, calculando a distância em centímetros.
+
+### 5.2. Lógica de Navegação
+
+O robô utiliza a seguinte lógica:
+
+| Condição | Ação |
+|---|---|
+| Distância inferior a 30 cm | Detecta obstáculo |
+| Obstáculo detectado | Acende o LED |
+| Após detectar obstáculo | Para por 1 segundo |
+| Após a parada | Gira para a direita por 300 ms |
+| Caminho livre | Apaga o LED e segue em frente |
+
+### 5.3. Movimentos do Robô
+
+O sistema possui cinco funções de movimentação:
+
+- `frente()`: movimenta o robô para frente.
+- `re()`: movimenta o robô para trás.
+- `direita()`: gira no sentido horário.
+- `esquerda()`: gira no sentido anti-horário.
+- `parar()`: interrompe os motores.
+
+## 6. Código-Fonte
+
+O código-fonte completo está desenvolvido em C++ utilizando a plataforma Arduino IDE.
+
+### 6.1. Inicialização
+
+A função `setup()` configura os pinos de entrada e saída, inicializa a comunicação serial e prepara os componentes para o funcionamento.
+
+### 6.2. Loop Principal
+
+A função `loop()` executa continuamente a leitura do sensor, verifica a presença de obstáculos e determina o movimento do robô.
+
+### 6.3. Medição de Distância
+
+A função `ping()` realiza a medição ultrassônica e converte o tempo de retorno do sinal em centímetros.
+
+### 6.4. Controle dos Motores
+
+As funções de movimentação utilizam `analogWrite()` para controlar a velocidade e o sentido de rotação dos motores.
+
+## 7. Objetivo do Projeto
+
+Desenvolver um robô autônomo capaz de identificar obstáculos em seu percurso e executar manobras de desvio, aplicando conceitos de programação, eletrônica, automação e robótica.
+
+## 8. Tecnologias Utilizadas
+
+- **Hardware:** Arduino Uno.
+- **Linguagem:** C++.
+- **IDE:** Arduino IDE.
+- **Sensor:** HC-SR04.
+- **Controle de motores:** Ponte H.
+- **Comunicação:** Monitor Serial.
+
+## 9. Possíveis Melhorias
+
+Como evolução do projeto, podem ser implementadas as seguintes funcionalidades:
+
+- Desvio de obstáculos para esquerda e direita;
+- Movimento de ré automático;
+- Sensor ultrassônico com servo motor;
+- Identificação do melhor caminho;
+- Controle inteligente de velocidade;
+- Sistema de navegação autônoma aprimorado.
+
+---
+
+**Projeto desenvolvido por Clayton, Tainara e João.**
+
+*Robô NAV – Tecnologia, inovação e automação.*
