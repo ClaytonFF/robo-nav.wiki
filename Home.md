@@ -1,6 +1,7 @@
 # Robô NAV
 
 ## Este é o projeto do Robô NAV. 
+Com funções básicas como: desviar de obstáculos.
 
 
 
