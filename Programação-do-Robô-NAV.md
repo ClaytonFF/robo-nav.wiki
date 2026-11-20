@@ -3,7 +3,7 @@
 
 # 🤖 Robô NAV – Desviador de Obstáculos
 
-**Autores:** Clayton, Tainara, Rafael, Guilherme Nascimento e João Cláudio. 
+**Autores:** Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio. 
 **Versão:** 1.0  
 **Repositório:** [GitHub – Robo NAV](https://github.com/ClaytonFF/robo-nav/tree/main)
 
@@ -137,6 +137,6 @@ Como evolução do projeto, podem ser implementadas as seguintes funcionalidades
 
 ---
 
-**Projeto desenvolvido por Clayton, Tainara, Rafael, Guilherme Nascimento e João Cláudio.**
+**Projeto desenvolvido por Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio.**
 
 *Robô NAV – Tecnologia, inovação e automação.*
