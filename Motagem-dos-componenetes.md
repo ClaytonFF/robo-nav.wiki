@@ -1,6 +1,12 @@
-## Definindo o layout dos dispositivos no chassi 2WD do robô NAV
+#### Definindo o layout dos dispositivos no chassi 2WD do robô NAV
 
-### Vista superior do chassi 2WD
+#### Vista superior do chassi 2WD
+
+A distribuição dos componentes na parte superior do chassi foi planejada para equilibrar o peso e facilitar as conexões entre os módulos: 
+
+* **Parte frontal:** Sensor de obstáculos (ultrassônico) e a placa **Arduino Uno**.
+* **Centro:** Chave gangorra (liga/desliga) para controle de alimentação e mini protoboard com o circuito integrado de controle dos motores (Ponte H).
+* **Parte traseira:** Suporte com 6 pilhas AA, posicionado sobre a roda boba para garantir estabilidade e tração.
 
 
 
