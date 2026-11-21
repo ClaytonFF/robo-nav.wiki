@@ -1,11 +1,10 @@
-# Este é o código com funções básicas do robô NAV:
+#### 🤖 Robô NAV – Navegação Autônoma e Desvio de Obstáculos
 
+#### Documentação técnica e código-fonte das funções básicas do projeto (robo_autonomo_0226.ino)
 
-# 🤖 Robô NAV – Desviador de Obstáculos
-
-**Autores:** Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio. 
-**Versão:** 1.0  
-**Repositório:** [GitHub – Robo NAV](https://github.com/ClaytonFF/robo-nav/tree/main)
+**Autores:** Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio.
+**Versão:** 1.0
+**Repositório:** GitHub – Robo NAV
 
 ## 1. Descrição do Projeto
 
