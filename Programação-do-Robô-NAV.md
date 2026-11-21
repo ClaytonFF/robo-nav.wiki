@@ -3,6 +3,7 @@
 #### Documentação técnica e código-fonte das funções básicas do projeto (robo_autonomo_0226.ino)
 
 **Autores:** Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio.
+
 **Versão:** 1.0
 **Repositório:** GitHub – Robo NAV
 
