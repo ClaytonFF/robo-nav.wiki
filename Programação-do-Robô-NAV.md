@@ -137,6 +137,6 @@ Como evolução do projeto, podem ser implementadas as seguintes funcionalidades
 
 ---
 
-**Projeto desenvolvido por Clayton, Tainara, Rafael, Guilherme Nascimento, Andrine e João Cláudio.**
+**Projeto desenvolvido por Clayton, Tainara, Rafael, Guilherme Ferreira, Andrine e João Cláudio.**
 
 *Robô NAV – Tecnologia, inovação e automação.*
